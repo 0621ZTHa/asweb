@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>革命烈士永垂不朽 - 在线献花平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f2;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(to right, #8b0000, #a52a2a);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* 导航栏 */
+        nav {
+            background-color: #2c0d0d;
+            padding: 15px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            color: #ffd700;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 主要内容区 */
+        .main-content {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #8b0000;
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #8b0000;
+            margin: 15px auto;
+        }
+        
+        /* 烈士介绍 */
+        .martyrs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .martyr-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .martyr-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .martyr-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .martyr-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .martyr-card:hover .martyr-image img {
+            transform: scale(1.05);
+        }
+        
+        .martyr-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.1));
+        }
+        
+        .martyr-info {
+            padding: 20px;
+        }
+        
+        .martyr-info h3 {
+            color: #8b0000;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .martyr-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .martyr-years {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .offer-flower-btn {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            width: 100%;
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        .offer-flower-btn:hover {
+            background-color: #a52a2a;
+        }
+        
+        /* 献花表单 */
+        .flower-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group select, 
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #8b0000;
+            border-color: #8b0000;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a52a2a;
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn.success {
+            background-color: #4CAF50;
+        }
+        
+        /* 纪念墙 */
+        .memorial-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .memorial-controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .clear-btn {
+            background-color: #f0f0f0;
+            color: #666;
+            border: 1px solid #ddd;
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .clear-btn:hover {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        
+        .tribute-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #8b0000;
+            transition: transform 0.3s;
+        }
+        
+        .tribute-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .tribute-martyr {
+            font-weight: bold;
+            color: #8b0000;
+            margin-bottom: 10px;
+        }
+        
+        .tribute-flower {
+            color: #d28e00;
+            margin-bottom: 10px;
+        }
+        
+        .tribute-message {
+            color: #555;
+            font-style: italic;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .tribute-donor {
+            text-align: right;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #2c0d0d;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        footer p {
+            margin: 10px 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            nav {
+                padding: 10px 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 8px 0;
+            }
+            
+            .martyrs-container,
+            .memorial-wall {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部 -->
+    <header>
+        <div class="container">
+            <h1>革命烈士永垂不朽</h1>
+            <p>缅怀革命先烈，弘扬爱国精神，在线献花表达敬意</p>
+        </div>
+    </header>
+    
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#martyrs">烈士介绍</a></li>
+                <li><a href="#offer">在线献花</a></li>
+                <li><a href="#memorial">纪念墙</a></li>
+                <li><a href="#about">关于我们</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- 主要内容 -->
+    <div class="container main-content">
+        <!-- 烈士介绍部分 -->
+        <section id="martyrs">
+            <h2 class="section-title">革命先烈介绍</h2>
+            <div class="martyrs-container">
+                <div class="martyr-card">
+                    <div class="martyr-image">
+                        <img src="fa2e95d5f8d870535453b3d0bc86bcd.jpg" alt="徐向前元帅">
+                    </div>
+                    <div class="martyr-info">
+                        <h3>徐向前</h3>
+                        <div class="martyr-years">1901年-1990年</div>
+                        <p>山西五台人，原名徐象谦，字子敬。1927年加入中国共产党。中华人民共和国元帅，杰出的军事家，曾任红四方面军总指挥、八路军129师副师长等职，为中国革命、建设和国防事业立下不朽功勋。</p>
+                        <button class="offer-flower-btn" data-martyr="徐向前">向先烈献花</button>
+                    </div>
+                </div>
+              
+                <div class="martyr-card">
+                    <div class="martyr-image">
+                        <img src="60fd20aaa07a19d4d43438d8189200d.jpg" alt="陈昌浩同志">
+                    </div>
+                    <div class="martyr-info">
+                        <h3>陈昌浩</h3>
+                        <div class="martyr-years">1906年-1967年</div>
+                        <p>湖北武汉人。1926年入团，1927年赴苏联学习，1930年回国并转为中共党员。曾任红四方面军政委，参与创建川陕苏区，指挥多次战役。后任西路军军政委员会主席。1952年回国任中央编译局副局长，1967年含冤辞世，1980年恢复名誉。</p>
+                        <button class="offer-flower-btn" data-martyr="陈昌浩">向先烈献花</button>
+                    </div>
+                </div>
+                
+                <div class="martyr-card">
+                    <div class="martyr-image">
+                        <img src="0d53fdc422e932ed53949db664de93c.jpg" alt="李先念同志">
+                    </div>
+                    <div class="martyr-info">
+                        <h3>李先念</h3>
+                        <div class="martyr-years">1909年-1992年</div>
+                        <p>湖北红安人。1927年参加黄麻起义并加入中国共产党。党和国家的卓越领导人，曾任中华人民共和国主席、第七届全国政协主席等职，为中国革命、建设和改革事业作出了不可磨灭的贡献。</p>
+                        <button class="offer-flower-btn" data-martyr="李先念">向先烈献花</button>
+                    </div>
+                </div>
+                
+                <div class="martyr-card">
+                    <div class="martyr-image">
+                        <img src="cc985a7dc2731a2da45c17f552cec94.jpg" alt="王树声大将">
+                    </div>
+                    <div class="martyr-info">
+                        <h3>王树声</h3>
+                        <div class="martyr-years">1905年-1974年</div>
+                        <p>湖北麻城人。1926年加入中国共产党。参与创建麻城首支农民武装，领导麻城暴动、黄麻起义，历任红四方面军副总指挥、西路军副总指挥等。抗战时开辟敌后根据地，解放战争助力中原解放。1955年被授予大将军衔。</p>
+                        <button class="offer-flower-btn" data-martyr="王树声">向先烈献花</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 在线献花部分 -->
+        <section id="offer">
+            <h2 class="section-title">在线献花</h2>
+            <div class="flower-form">
+                <div class="form-group">
+                    <label for="martyr-select">选择先烈</label>
+                    <select id="martyr-select">
+                        <option value="">--请选择一位先烈--</option>
+                        <option value="徐向前">徐向前</option>
+                        <option value="陈昌浩">陈昌浩</option>
+                        <option value="李先念">李先念</option>
+                        <option value="王树声">王树声</option>
+                        <option value="其他烈士">其他无名烈士</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="flower-type">选择鲜花</label>
+                    <select id="flower-type">
+                        <option value="白菊">白菊 - 象征哀悼与敬意</option>
+                        <option value="黄菊">黄菊 - 象征高尚与君子</option>
+                        <option value="百合">百合 - 象征纯洁与庄严</option>
+                        <option value="康乃馨">康乃馨 - 象征敬意与思念</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">致敬留言</label>
+                    <textarea id="message" placeholder="请输入您的致敬留言..." maxlength="500"></textarea>
+                    <div class="char-count">0/500 字</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">您的姓名（可选）</label>
+                    <input type="text" id="name" placeholder="请输入您的姓名">
+                </div>
+                
+                <button class="submit-btn" id="submit-tribute">献花致敬</button>
+            </div>
+        </section>
+        
+        <!-- 纪念墙部分 -->
+        <section id="memorial">
+            <h2 class="section-title">献花纪念墙</h2>
+            <div class="memorial-controls">
+                <button class="clear-btn" id="clear-tributes">清除所有献花记录</button>
+            </div>
+            <div class="memorial-wall">
+                <!-- 献花记录将通过JavaScript动态添加 -->
+            </div>
+        </section>
+        
+        <!-- 关于我们 -->
+        <section id="about">
+            <h2 class="section-title">关于我们</h2>
+            <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <p>本站致力于为公众提供一个便捷的平台，缅怀革命先烈，表达对先烈的崇敬之情。通过在线献花的方式，让更多人能够参与纪念活动，传承红色基因，弘扬爱国主义精神。</p>
+                <p style="margin-top: 20px;">如果您有任何建议或意见，请联系我们：18082585106@163.com</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>革命先烈永垂不朽 - 在线献花平台</p>
+            <p>© 2025赵天浩版权所有</p>
+        </div>
+    </footer>
+
+    <script>
+        // 当文档加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 从本地存储获取献花记录或初始化空数组
+            let tributes = JSON.parse(localStorage.getItem('flowerTributes')) || [];
+            
+            // 显示所有献花记录
+            displayTributes();
+            
+            // 为献花按钮添加点击事件
+            document.querySelectorAll('.offer-flower-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const martyrName = this.getAttribute('data-martyr');
+                    document.getElementById('martyr-select').value = martyrName;
+                    // 滚动到献花表单
+                    document.getElementById('offer').scrollIntoView({behavior: 'smooth'});
+                    // 聚焦到留言框
+                    document.getElementById('message').focus();
+                });
+            });
+            
+            // 留言字数统计
+            const messageInput = document.getElementById('message');
+            const charCount = document.querySelector('.char-count');
+            
+            messageInput.addEventListener('input', function() {
+                const length = this.value.length;
+                charCount.textContent = `${length}/500 字`;
+                
+                // 当接近最大长度时改变颜色提醒
+                if (length > 450) {
+                    charCount.style.color = '#e63946';
+                } else {
+                    charCount.style.color = '#777';
+                }
+            });
+            
+            // 献花表单提交
+            document.getElementById('submit-tribute').addEventListener('click', function() {
+                const martyrSelect = document.getElementById('martyr-select');
+                const flowerType = document.getElementById('flower-type');
+                const message = document.getElementById('message');
+                const name = document.getElementById('name');
+                const submitBtn = this;
+                
+                // 表单验证
+                if (!martyrSelect.value) {
+                    alert('请选择一位先烈');
+                    return;
+                }
+                
+                const messageText = message.value.trim();
+                if (!messageText) {
+                    alert('请输入致敬留言');
+                    message.focus();
+                    return;
+                }
+                
+                if (messageText.length > 500) {
+                    alert('留言长度不能超过500字');
+                    message.focus();
+                    return;
+                }
+                
+                // 创建献花记录
+                const tribute = {
+                    martyr: martyrSelect.value,
+                    flower: flowerType.value,
+                    message: messageText,
+                    donor: name.value || '匿名',
+                    date: new Date().toLocaleString()
+                };
+                
+                // 添加到数组
+                tributes.unshift(tribute);
+                
+                // 限制记录数量，只保留最近100条
+                if (tributes.length > 100) {
+                    tributes = tributes.slice(0, 100);
+                }
+                
+                // 保存到本地存储，并处理可能的错误
+                try {
+                    localStorage.setItem('flowerTributes', JSON.stringify(tributes));
+                } catch (e) {
+                    alert('存储献花记录失败，可能是记录过多，请尝试清除部分记录');
+                    return;
+                }
+                
+                // 更新显示
+                displayTributes();
+                
+                // 重置表单
+                message.value = '';
+                name.value = '';
+                charCount.textContent = '0/500 字';
+                
+                // 提交成功动画反馈
+                submitBtn.textContent = '献花成功！';
+                submitBtn.classList.add('success');
+                
+                setTimeout(() => {
+                    submitBtn.textContent = '献花致敬';
+                    submitBtn.classList.remove('success');
+                    
+                    // 滚动到纪念墙
+                    document.getElementById('memorial').scrollIntoView({behavior: 'smooth', block: 'start'});
+                }, 1500);
+            });
+            
+            // 清除所有献花记录
+            document.getElementById('clear-tributes').addEventListener('click', function() {
+                if (tributes.length === 0) {
+                    alert('当前没有献花记录');
+                    return;
+                }
+                
+                if (confirm('确定要清除所有献花记录吗？此操作不可恢复。')) {
+                    localStorage.removeItem('flowerTributes');
+                    tributes = [];
+                    displayTributes();
+                }
+            });
+            
+            // 显示所有献花记录
+            function displayTributes() {
+                const memorialWall = document.querySelector('.memorial-wall');
+                memorialWall.innerHTML = '';
+                
+                if (tributes.length === 0) {
+                    memorialWall.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; padding: 20px; color: #666;">暂无献花记录，成为第一个献花的人吧！</p>';
+                    return;
+                }
+                
+                // 只显示最近20条记录，提高性能
+                const recentTributes = tributes.slice(0, 20);
+                
+                recentTributes.forEach(tribute => {
+                    const tributeItem = document.createElement('div');
+                    tributeItem.className = 'tribute-item';
+                    tributeItem.innerHTML = `
+                        <div class="tribute-martyr">致：${tribute.martyr}</div>
+                        <div class="tribute-flower">献上：${tribute.flower}</div>
+                        <div class="tribute-message">"${tribute.message}"</div>
+                        <div class="tribute-donor">—— ${tribute.donor} · ${tribute.date}</div>
+                    `;
+                    memorialWall.appendChild(tributeItem);
+                });
+                
+                // 如果有更多记录，显示提示
+                if (tributes.length > 20) {
+                    const moreIndicator = document.createElement('div');
+                    moreIndicator.style.textAlign = 'center';
+                    moreIndicator.style.gridColumn = '1 / -1';
+                    moreIndicator.style.padding = '10px';
+                    moreIndicator.style.color = '#777';
+                    moreIndicator.style.fontSize = '0.9rem';
+                    moreIndicator.textContent = `只显示最近20条记录，共${tributes.length}条献花记录`;
+                    memorialWall.appendChild(moreIndicator);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
